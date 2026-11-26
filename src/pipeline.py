@@ -52,7 +52,7 @@ class Pipeline:
         self.retriever: Retriever = Retriever(self.config, self.stemmer)
         self.generator: Generator = Generator(self.config)
 
-    def index(self) -> None:
+    def index(self) -> int:
         root = Path(self.config.raw_path)
         if not root.is_dir():
             raise RAGError(f"corpus folder '{root}' not found")
@@ -68,6 +68,7 @@ class Pipeline:
         print(f"Ingestion complete! {n_chunks} chunks from "
               f"{len(self.strats)} files in {elapsed:.1f}s. "
               f"Indices saved under {self.config.processed_path}/")
+        return n_chunks
 
     def search(self, query: UnansweredQuestion,
                k: int) -> StudentSearchResults:

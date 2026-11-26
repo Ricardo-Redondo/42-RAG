@@ -1,0 +1,256 @@
+/* colors in one place: change them here */
+:root {
+    --bg: #f5f6f8;
+    --card: #ffffff;
+    --text: #1f2328;
+    --muted: #656d76;
+    --border: #d0d7de;
+    --accent: #2563eb;
+    --accent-text: #ffffff;
+    --error: #c62828;
+    --ok: #2e7d32;
+    --code-bg: #f0f2f4;
+}
+
+/* same colors for a dark system theme */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #0d1117;
+        --card: #161b22;
+        --text: #e6edf3;
+        --muted: #8b949e;
+        --border: #30363d;
+        --accent: #3b82f6;
+        --error: #f87171;
+        --ok: #4ade80;
+        --code-bg: #0d1117;
+    }
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 16px;
+    font-family: system-ui, sans-serif;
+    line-height: 1.5;
+    background: var(--bg);
+    color: var(--text);
+}
+
+header h1 {
+    margin: 0;
+}
+
+.subtitle {
+    margin: 4px 0 24px;
+    color: var(--muted);
+}
+
+/* a white box around each part of the page */
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+#index-panel {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* the fieldset only groups things: hide its default border */
+fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+
+/* greyed out while there is no index */
+fieldset:disabled {
+    opacity: 0.5;
+}
+
+/* query box, k box and button on one line */
+.row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.row input[type="text"] {
+    flex: 1;
+}
+
+input {
+    font: inherit;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--card);
+    color: var(--text);
+}
+
+input[type="number"] {
+    width: 70px;
+}
+
+label {
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+button {
+    font: inherit;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    background: var(--accent);
+    color: var(--accent-text);
+    cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+    filter: brightness(1.1);
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* Search / Answer switch */
+.tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 8px;
+}
+
+.tab {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+}
+
+/* the JS moves the "active" class to the clicked tab */
+.tab.active {
+    background: var(--card);
+    color: var(--text);
+    font-weight: 600;
+}
+
+/* status messages: add the class "error" or "ok" from the JS */
+.status {
+    margin: 8px 0 0;
+    color: var(--muted);
+}
+
+.status:empty {
+    display: none;
+}
+
+#index-panel .status {
+    margin: 0;
+}
+
+.status.error {
+    color: var(--error);
+}
+
+.status.ok {
+    color: var(--ok);
+}
+
+.results {
+    margin-top: 12px;
+}
+
+/* the generated answer: class "answer" */
+.answer {
+    white-space: pre-wrap;
+    padding: 12px;
+    border-left: 3px solid var(--accent);
+    background: var(--code-bg);
+    border-radius: 4px;
+    margin-bottom: 12px;
+}
+
+/* one retrieved source: class "source" */
+.source {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+}
+
+/* inside a source: class "path" for the file, "range" for the characters */
+.source .path {
+    font-family: ui-monospace, monospace;
+    font-size: 0.9em;
+    word-break: break-all;
+}
+
+.source .range {
+    color: var(--muted);
+    font-size: 0.85em;
+}
+
+/* hidden always wins, even over display: flex */
+[hidden] {
+    display: none !important;
+}
+
+/* Cancel */
+button.danger {
+    background: var(--error);
+}
+
+/* two rows of controls in the Dataset view */
+.row + .row {
+    margin-top: 12px;
+}
+
+.row input[type="file"] {
+    flex: 1;
+    min-width: 0;
+}
+
+progress {
+    width: 100%;
+    margin-top: 12px;
+    accent-color: var(--accent);
+}
+
+/* one question of a dataset: click it to open it */
+.question {
+    border-bottom: 1px solid var(--border);
+    padding: 8px 0;
+}
+
+.question summary {
+    cursor: pointer;
+}
+
+.question[open] summary {
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+/* narrow screens: let the rows wrap */
+@media (max-width: 600px) {
+    .row {
+        flex-wrap: wrap;
+    }
+
+    .row input[type="text"],
+    .row input[type="file"] {
+        flex-basis: 100%;
+    }
+}

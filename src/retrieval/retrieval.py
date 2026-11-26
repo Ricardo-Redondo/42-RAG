@@ -14,11 +14,16 @@ class Retriever:
     stemmer: Stemmer
     retriever: BM25 | None = field(default=None, init=False)
 
+    def has_index(self) -> bool:
+        """True if an index was saved (cheap: does not load it)."""
+        path = Path(self.config.bm25_index_path)
+        return (path / "params.index.json").is_file()
+
     def load(self) -> BM25:
         """Load the index the first time it is needed (lazy loading)."""
         if self.retriever is None:
             path = Path(self.config.bm25_index_path)
-            if not (path / "params.index.json").is_file():
+            if not self.has_index():
                 raise RAGError(
                     f"no index found in '{path}', run the index command first")
             try:

@@ -88,3 +88,14 @@ class Cli:
         print("=" * 40)
         print("  ".join(f"Recall@{k}: {value:.3f}"
                         for k, value in recalls.items()))
+
+    def start_server(self, port: int = 8000) -> None:
+        """Serve the web page and the HTTP API on http://127.0.0.1:<port>."""
+        if isinstance(port, bool) or not isinstance(port, int) \
+                or not 1 <= port <= 65535:
+            raise RAGError(f"--port must be between 1 and 65535, got '{port}'")
+        # imported here: the other commands do not need them
+        import uvicorn
+        from src.server import Server
+        server: Server = Server(self.pipeline)
+        uvicorn.run(server.app, host="127.0.0.1", port=port)

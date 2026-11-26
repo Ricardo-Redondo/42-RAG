@@ -1,6 +1,5 @@
 [flake8]
-exclude = [
-    .venv/
-    data/raw/
-    moulinette/
-]
+exclude =
+    .venv,
+    data/raw,
+    moulinette

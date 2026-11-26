@@ -15,6 +15,7 @@ SCOPE ?= public
 TYPE ?= docs
 K ?= 10
 CHUNK ?= 2000
+PORT ?= 8000
 QUERY ?= How to configure OpenAI server?
 MOULINETTE ?= moulinette/moulinette-ubuntu
 
@@ -30,7 +31,7 @@ MYPY_FLAGS = --warn-return-any --warn-unused-ignores --ignore-missing-imports \
 
 .PHONY: install run debug clean fclean vclean lint lint-strict \
 	index search search_dataset answer answer_dataset evaluate eval \
-	moulinette search_all eval_all moulinette_all check edge_cases
+	moulinette search_all eval_all moulinette_all check edge_cases serve
 
 install:
 ifeq ($(ON_42),yes)
@@ -80,6 +81,9 @@ answer:
 answer_dataset:
 	$(RUN) answer_dataset --student_search_results_path $(RESULTS) \
 		--save_directory $(ANSWER_OUT)
+
+serve:
+	$(RUN) start_server --port $(PORT)
 
 evaluate:
 	$(RUN) evaluate --student_search_results_path $(RESULTS) \

@@ -42,7 +42,9 @@ as a hit if it is in the exact same file and overlaps the real answer's range.
 |---|---|
 | `__main__.py` | Entry point. Runs when you type `python -m src`. Starts Fire and turns **every** error into a clean message + exit code. |
 | `cli.py` | `Cli` class. One method per command of the subject. Thin: checks the arguments, calls the pipeline, prints. |
-| `pipeline.py` | `Pipeline` class. The real logic: connects indexer, retriever, generator and evaluation. Reads/writes the JSON files. Also what the HTTP server will use. |
+| `pipeline.py` | `Pipeline` class. The real logic: connects indexer, retriever, generator and evaluation. Reads/writes the JSON files. Also what the HTTP server uses. |
+| `server.py` | `Server` class: the HTTP API (FastAPI). One method per route, thin like the CLI. |
+| `server/` | The web page: `server.html` (content), `server.css` (look), `server.js` (calls the API). Served under `/static/`. |
 | `config.py` | `Config` pydantic model: all settings (paths, chunk size, model, prompt budget) in one validated object. |
 | `models.py` | The pydantic models from the subject (`MinimalSource`, `StudentSearchResults`, ...). |
 | `errors.py` | `RAGError`: an *expected* error (bad input, missing index...) whose message is meant for the user. |

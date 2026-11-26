@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RAG against the machine</title>
+    <link rel="stylesheet" href="/static/server.css">
+    <script src="/static/server.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>RAG against the machine</h1>
+        <p class="subtitle">Ask questions about the vLLM 0.10.1 code and docs</p>
+    </header>
+
+    <!-- always usable: build the index -->
+    <section id="index-panel" class="card">
+        <button id="index-button" type="button">Index</button>
+        <span id="index-status" class="status" role="status">Checking index...</span>
+    </section>
+
+    <!-- disabled until there is an index: the JS sets tools.disabled = false -->
+    <fieldset id="tools" disabled>
+        <nav class="tabs">
+            <button id="search-tab" type="button" class="tab active">Search</button>
+            <button id="answer-tab" type="button" class="tab">Answer</button>
+            <button id="dataset-tab" type="button" class="tab">Dataset</button>
+        </nav>
+
+        <section id="search-view" class="card">
+            <div class="row">
+                <input id="search-query" type="text" placeholder="Ask about vLLM..." aria-label="Question">
+                <label>k <input id="search-k" type="number" value="10" min="0"></label>
+                <button id="search-button" type="button">Search</button>
+            </div>
+            <p id="search-status" class="status" role="status"></p>
+            <div id="search-results" class="results"></div>
+        </section>
+
+        <section id="answer-view" class="card" hidden>
+            <div class="row">
+                <input id="answer-query" type="text" placeholder="Ask about vLLM..." aria-label="Question">
+                <label>k <input id="answer-k" type="number" value="10" min="0"></label>
+                <button id="answer-button" type="button">Answer</button>
+            </div>
+            <p id="answer-status" class="status" role="status"></p>
+            <div id="answer-results" class="results"></div>
+        </section>
+
+        <section id="dataset-view" class="card" hidden>
+            <div class="row">
+                <input id="dataset-file" type="file" accept=".json,application/json" aria-label="Dataset file">
+                <label>k <input id="dataset-k" type="number" value="10" min="0"></label>
+            </div>
+            <div class="row">
+                <button id="dataset-search-button" type="button">Search all</button>
+                <button id="dataset-answer-button" type="button">Answer all</button>
+                <button id="dataset-cancel-button" type="button" class="danger" hidden>Cancel</button>
+                <button id="dataset-download-button" type="button" hidden>Download results</button>
+            </div>
+            <progress id="dataset-progress" value="0" max="1" hidden></progress>
+            <p id="dataset-status" class="status" role="status"></p>
+            <div id="dataset-results" class="results"></div>
+        </section>
+    </fieldset>
+</body>
+</html>
